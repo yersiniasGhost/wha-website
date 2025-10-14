@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitehorse Analytics | Data Science & AI Consulting</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="images/logo.png" alt="Whitehorse Analytics Logo" class="navbar-logo">
+                <span class="navbar-brand-text">Whitehorse Analytics</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="terminal-window">
+                <div class="terminal-header">
+                    <span class="terminal-dot"></span>
+                    <span class="terminal-dot"></span>
+                    <span class="terminal-dot"></span>
+                </div>
+                <div id="terminal-content">
+                    <!-- Content will be populated by JavaScript -->
+                </div>
+            </div>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View Our Work</a>
+                <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h2>Projects & Case Studies</h2>
+
+            <!-- Tabs -->
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="forecasting-tab" data-bs-toggle="tab" data-bs-target="#forecasting" type="button" role="tab" aria-controls="forecasting" aria-selected="true">
+                        Forecasting
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="optimization-tab" data-bs-toggle="tab" data-bs-target="#optimization" type="button" role="tab" aria-controls="optimization" aria-selected="false">
+                        Optimization
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="analysis-tab" data-bs-toggle="tab" data-bs-target="#analysis" type="button" role="tab" aria-controls="analysis" aria-selected="false">
+                        Analysis
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="aiml-tab" data-bs-toggle="tab" data-bs-target="#aiml" type="button" role="tab" aria-controls="aiml" aria-selected="false">
+                        AI/ML
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="other-tab" data-bs-toggle="tab" data-bs-target="#other" type="button" role="tab" aria-controls="other" aria-selected="false">
+                        Other
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content">
+
+                <!-- Forecasting Tab -->
+                <div class="tab-pane fade show active" id="forecasting" role="tabpanel" aria-labelledby="forecasting-tab">
+                    <div class="projects-grid">
+
+                        <!-- Project Card 1 -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Energy Demand Forecasting</h3>
+                                <span class="industry-badge">Energy</span>
+                            </div>
+
+                            <div class="project-metrics">
+                                <p><strong>Before:</strong> 35% accuracy, manual process, 4 hours per forecast</p>
+                                <p><strong>After:</strong> 94% accuracy, automated, 15 minutes per forecast</p>
+                                <p><strong>Impact:</strong> 59% improvement, $2M saved annually</p>
+                            </div>
+
+                            <p class="project-description">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Developed advanced time-series models to predict energy consumption patterns across multiple utilities. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">TensorFlow</span>
+                                <span class="tech-badge">AWS Lambda</span>
+                                <span class="tech-badge">PostgreSQL</span>
+                            </div>
+
+                            <button class="learn-more-btn" onclick="toggleMethodology(this)">
+                                Learn More ↓
+                            </button>
+
+                            <div class="methodology-content" hidden>
+                                <h4>Methodology</h4>
+                                <p>Our approach included comprehensive data analysis and feature engineering, utilizing historical consumption data, weather patterns, and temporal features. We implemented LSTM neural networks for sequential pattern recognition, validated multiple model architectures, and deployed the solution using serverless infrastructure for scalability. Continuous monitoring ensures model performance remains optimal.</p>
+                            </div>
+                        </div>
+
+                        <!-- Project Card 2 -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Solar Generation Prediction</h3>
+                                <span class="industry-badge">Solar</span>
+                            </div>
+
+                            <div class="project-metrics">
+                                <p><strong>Before:</strong> Basic models, 65% accuracy, daily updates</p>
+                                <p><strong>After:</strong> 91% accuracy, real-time predictions, hourly updates</p>
+                                <p><strong>Impact:</strong> 26% improvement, optimized grid integration</p>
+                            </div>
+
+                            <p class="project-description">
+                                Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris. Built predictive models for solar panel output incorporating weather forecasts and historical data. Nisi ut aliquip ex ea commodo consequat for renewable energy optimization.
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">scikit-learn</span>
+                                <span class="tech-badge">Azure ML</span>
+                                <span class="tech-badge">MongoDB</span>
+                            </div>
+
+                            <button class="learn-more-btn" onclick="toggleMethodology(this)">
+                                Learn More ↓
+                            </button>
+
+                            <div class="methodology-content" hidden>
+                                <h4>Methodology</h4>
+                                <p>We integrated multiple data sources including satellite imagery, meteorological data, and historical generation patterns. Ensemble methods combining gradient boosting and random forests provided robust predictions. The solution includes automated retraining pipelines and real-time inference capabilities deployed on Azure cloud infrastructure.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Optimization Tab -->
+                <div class="tab-pane fade" id="optimization" role="tabpanel" aria-labelledby="optimization-tab">
+                    <div class="projects-grid">
+
+                        <!-- Project Card 1 -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Trading Algorithm Optimization</h3>
+                                <span class="industry-badge">FinTech</span>
+                            </div>
+
+                            <div class="project-metrics">
+                                <p><strong>Before:</strong> 12% annual return, high volatility</p>
+                                <p><strong>After:</strong> 23% annual return, reduced volatility by 40%</p>
+                                <p><strong>Impact:</strong> 92% improvement in risk-adjusted returns</p>
+                            </div>
+
+                            <p class="project-description">
+                                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum. Developed reinforcement learning algorithms for optimizing trading strategies. Dolore eu fugiat nulla pariatur with multi-objective optimization framework.
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">PyTorch</span>
+                                <span class="tech-badge">Redis</span>
+                                <span class="tech-badge">Docker</span>
+                            </div>
+
+                            <button class="learn-more-btn" onclick="toggleMethodology(this)">
+                                Learn More ↓
+                            </button>
+
+                            <div class="methodology-content" hidden>
+                                <h4>Methodology</h4>
+                                <p>Implemented deep Q-learning networks with experience replay for strategy optimization. Backtesting framework validated performance across multiple market conditions. Risk management constraints were integrated into the reward function to balance returns with volatility control.</p>
+                            </div>
+                        </div>
+
+                        <!-- Project Card 2 -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Supply Chain Optimization</h3>
+                                <span class="industry-badge">Energy</span>
+                            </div>
+
+                            <div class="project-metrics">
+                                <p><strong>Before:</strong> 18-day delivery cycles, 15% waste</p>
+                                <p><strong>After:</strong> 11-day delivery cycles, 6% waste</p>
+                                <p><strong>Impact:</strong> $1.2M cost reduction, 60% waste reduction</p>
+                            </div>
+
+                            <p class="project-description">
+                                Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia. Created optimization models for routing and inventory management. Deserunt mollit anim id est laborum improving operational efficiency.
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">OR-Tools</span>
+                                <span class="tech-badge">AWS</span>
+                                <span class="tech-badge">MySQL</span>
+                            </div>
+
+                            <button class="learn-more-btn" onclick="toggleMethodology(this)">
+                                Learn More ↓
+                            </button>
+
+                            <div class="methodology-content" hidden>
+                                <h4>Methodology</h4>
+                                <p>Applied mixed-integer linear programming for route optimization combined with demand forecasting. Constraint programming handled complex scheduling requirements. The solution integrates with existing ERP systems and provides real-time optimization recommendations.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Analysis Tab -->
+                <div class="tab-pane fade" id="analysis" role="tabpanel" aria-labelledby="analysis-tab">
+                    <div class="projects-grid">
+
+                        <!-- Project Card 1 -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Customer Behavior Analysis</h3>
+                                <span class="industry-badge">FinTech</span>
+                            </div>
+
+                            <div class="project-metrics">
+                                <p><strong>Before:</strong> Limited insights, manual reporting, monthly cadence</p>
+                                <p><strong>After:</strong> Real-time dashboards, automated insights, predictive churn</p>
+                                <p><strong>Impact:</strong> 34% reduction in customer churn, 28% revenue increase</p>
+                            </div>
+
+                            <p class="project-description">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Built comprehensive analytics platform analyzing user behavior patterns and transaction data. Sed do eiusmod tempor incididunt providing actionable business intelligence.
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">Pandas</span>
+                                <span class="tech-badge">Tableau</span>
+                                <span class="tech-badge">Snowflake</span>
+                            </div>
+
+                            <button class="learn-more-btn" onclick="toggleMethodology(this)">
+                                Learn More ↓
+                            </button>
+
+                            <div class="methodology-content" hidden>
+                                <h4>Methodology</h4>
+                                <p>Performed cohort analysis, RFM segmentation, and funnel analysis to identify key behavior patterns. Implemented clustering algorithms for customer segmentation. Built predictive models for churn identification with explanatory features for business action.</p>
+                            </div>
+                        </div>
+
+                        <!-- Project Card 2 -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Grid Performance Analytics</h3>
+                                <span class="industry-badge">Energy</span>
+                            </div>
+
+                            <div class="project-metrics">
+                                <p><strong>Before:</strong> Reactive maintenance, 40+ hours downtime/month</p>
+                                <p><strong>After:</strong> Predictive maintenance, 8 hours downtime/month</p>
+                                <p><strong>Impact:</strong> 80% reduction in unplanned outages, $3M savings</p>
+                            </div>
+
+                            <p class="project-description">
+                                Ut enim ad minim veniam, quis nostrud exercitation. Developed analytics platform for monitoring grid health and predicting equipment failures. Ullamco laboris nisi ut aliquip enabling proactive maintenance strategies.
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">Apache Spark</span>
+                                <span class="tech-badge">Grafana</span>
+                                <span class="tech-badge">TimescaleDB</span>
+                            </div>
+
+                            <button class="learn-more-btn" onclick="toggleMethodology(this)">
+                                Learn More ↓
+                            </button>
+
+                            <div class="methodology-content" hidden>
+                                <h4>Methodology</h4>
+                                <p>Ingested sensor data from thousands of devices using streaming architecture. Applied anomaly detection algorithms and survival analysis for failure prediction. Real-time visualization dashboards provide operators with actionable insights and maintenance prioritization.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- AI/ML Tab -->
+                <div class="tab-pane fade" id="aiml" role="tabpanel" aria-labelledby="aiml-tab">
+                    <div class="projects-grid">
+
+                        <!-- Project Card 1 -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Natural Language Processing Platform</h3>
+                                <span class="industry-badge">FinTech</span>
+                            </div>
+
+                            <div class="project-metrics">
+                                <p><strong>Before:</strong> Manual document review, 2 hours per document</p>
+                                <p><strong>After:</strong> Automated extraction, 30 seconds per document</p>
+                                <p><strong>Impact:</strong> 240x speedup, 99.2% accuracy on key fields</p>
+                            </div>
+
+                            <p class="project-description">
+                                Duis aute irure dolor in reprehenderit in voluptate velit. Created NLP system for automated document processing and information extraction. Esse cillum dolore eu fugiat transforming unstructured data into insights.
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">Transformers</span>
+                                <span class="tech-badge">spaCy</span>
+                                <span class="tech-badge">FastAPI</span>
+                            </div>
+
+                            <button class="learn-more-btn" onclick="toggleMethodology(this)">
+                                Learn More ↓
+                            </button>
+
+                            <div class="methodology-content" hidden>
+                                <h4>Methodology</h4>
+                                <p>Fine-tuned transformer models on domain-specific document corpus. Implemented entity recognition, relation extraction, and document classification pipelines. REST API deployment allows seamless integration with existing business workflows.</p>
+                            </div>
+                        </div>
+
+                        <!-- Project Card 2 -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Computer Vision Quality Control</h3>
+                                <span class="industry-badge">Solar</span>
+                            </div>
+
+                            <div class="project-metrics">
+                                <p><strong>Before:</strong> Manual inspection, 92% detection rate, 5 min/panel</p>
+                                <p><strong>After:</strong> Automated inspection, 99.7% detection rate, 5 sec/panel</p>
+                                <p><strong>Impact:</strong> 60x faster, 8.4% defect detection improvement</p>
+                            </div>
+
+                            <p class="project-description">
+                                Excepteur sint occaecat cupidatat non proident, sunt in culpa. Developed computer vision system for automated defect detection in solar panel manufacturing. Qui officia deserunt mollit ensuring quality and reducing waste.
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">PyTorch</span>
+                                <span class="tech-badge">OpenCV</span>
+                                <span class="tech-badge">NVIDIA TensorRT</span>
+                            </div>
+
+                            <button class="learn-more-btn" onclick="toggleMethodology(this)">
+                                Learn More ↓
+                            </button>
+
+                            <div class="methodology-content" hidden>
+                                <h4>Methodology</h4>
+                                <p>Trained convolutional neural networks on annotated defect dataset. Implemented object detection and segmentation for precise defect localization. Model optimization with TensorRT enables real-time inference on edge devices in production environment.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Other Tab -->
+                <div class="tab-pane fade" id="other" role="tabpanel" aria-labelledby="other-tab">
+                    <div class="projects-grid">
+
+                        <!-- Project Card 1 -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Data Pipeline Modernization</h3>
+                                <span class="industry-badge">Energy</span>
+                            </div>
+
+                            <div class="project-metrics">
+                                <p><strong>Before:</strong> Batch processing, 12-hour delays, frequent failures</p>
+                                <p><strong>After:</strong> Real-time streaming, <5 min latency, 99.9% uptime</p>
+                                <p><strong>Impact:</strong> 144x faster data availability, reliable operations</p>
+                            </div>
+
+                            <p class="project-description">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Rebuilt legacy data infrastructure with modern streaming architecture. Sed do eiusmod tempor incididunt enabling real-time analytics and decision-making.
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">Apache Kafka</span>
+                                <span class="tech-badge">Airflow</span>
+                                <span class="tech-badge">AWS S3</span>
+                            </div>
+
+                            <button class="learn-more-btn" onclick="toggleMethodology(this)">
+                                Learn More ↓
+                            </button>
+
+                            <div class="methodology-content" hidden>
+                                <h4>Methodology</h4>
+                                <p>Migrated from batch ETL to event-driven streaming architecture. Implemented data quality checks, schema validation, and monitoring throughout the pipeline. Containerized services provide scalability and simplified deployment.</p>
+                            </div>
+                        </div>
+
+                        <!-- Project Card 2 -->
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h3>Risk Assessment Framework</h3>
+                                <span class="industry-badge">FinTech</span>
+                            </div>
+
+                            <div class="project-metrics">
+                                <p><strong>Before:</strong> Rule-based system, 78% accuracy, high false positives</p>
+                                <p><strong>After:</strong> ML-based system, 94% accuracy, 65% fewer false positives</p>
+                                <p><strong>Impact:</strong> 16% accuracy gain, improved customer experience</p>
+                            </div>
+
+                            <p class="project-description">
+                                Ut enim ad minim veniam, quis nostrud exercitation ullamco. Built machine learning framework for automated risk assessment and fraud detection. Laboris nisi ut aliquip ex ea balancing security with user experience.
+                            </p>
+
+                            <div class="tech-stack">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">XGBoost</span>
+                                <span class="tech-badge">Flask</span>
+                                <span class="tech-badge">PostgreSQL</span>
+                            </div>
+
+                            <button class="learn-more-btn" onclick="toggleMethodology(this)">
+                                Learn More ↓
+                            </button>
+
+                            <div class="methodology-content" hidden>
+                                <h4>Methodology</h4>
+                                <p>Developed ensemble models combining gradient boosting with feature engineering from transaction patterns, user behavior, and network analysis. Implemented explainable AI techniques to support regulatory compliance. Real-time scoring API integrates seamlessly with transaction processing systems.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="#projects">Projects</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <p class="copyright">
+                &copy; 2024 Whitehorse Analytics LLC. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>
