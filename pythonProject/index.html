@@ -22,7 +22,7 @@
     <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">
-                <img src="images/logo.png" alt="Whitehorse Analytics Logo" class="navbar-logo">
+                <img src="images/logo_no_bg.png" alt="Whitehorse Analytics Logo" class="navbar-logo">
                 <span class="navbar-brand-text">Whitehorse Analytics</span>
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,9 +52,7 @@
         <div class="container">
             <div class="terminal-window">
                 <div class="terminal-header">
-                    <span class="terminal-dot"></span>
-                    <span class="terminal-dot"></span>
-                    <span class="terminal-dot"></span>
+                    <span class="terminal-prompt">$ whitehorse</span>
                 </div>
                 <div id="terminal-content">
                     <!-- Content will be populated by JavaScript -->
@@ -63,6 +61,40 @@
             <div class="hero-buttons">
                 <a href="#projects" class="btn btn-primary">View Our Work</a>
                 <a href="contact.html" class="btn btn-secondary">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <div class="testimonials-carousel">
+                <div class="testimonials-container">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card active">
+                        <p class="testimonial-text">"Whitehorse Analytics transformed how we understand our energy consumption patterns. Their custom analytics platform identified inefficiencies we never knew existed, saving us millions annually."</p>
+                        <div class="testimonial-author">
+                            <h4>Sam Johnson</h4>
+                            <p class="testimonial-role">Director of Operations, Energy Co.</p>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Their machine learning model improved our trading accuracy by 28% while reducing false signals. The technical execution and business insights were exceptional."</p>
+                        <div class="testimonial-author">
+                            <h4>Michael Chen</h4>
+                            <p class="testimonial-role">Chief Investment Officer, FinTech Ventures</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Dots -->
+                <div class="testimonial-dots">
+                    <button class="dot active" onclick="goToTestimonial(0)"></button>
+                    <button class="dot" onclick="goToTestimonial(1)"></button>
+                </div>
             </div>
         </div>
     </section>
@@ -111,25 +143,26 @@
                         <!-- Project Card 1 -->
                         <div class="project-card">
                             <div class="project-header">
-                                <h3>Energy Demand Forecasting</h3>
+                                <h3>Energy Usage Segmentation</h3>
                                 <span class="industry-badge">Energy</span>
                             </div>
 
                             <div class="project-metrics">
-                                <p><strong>Before:</strong> 35% accuracy, manual process, 4 hours per forecast</p>
-                                <p><strong>After:</strong> 94% accuracy, automated, 15 minutes per forecast</p>
-                                <p><strong>Impact:</strong> 59% improvement, $2M saved annually</p>
+                                <p><strong>Before:</strong> not alot of applicants</p>
+                                <p><strong>After:</strong> so many applicants</p>
+                                <p><strong>Impact:</strong> more applicants</p>
                             </div>
 
                             <p class="project-description">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Developed advanced time-series models to predict energy consumption patterns across multiple utilities. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+                                Partnered with multiple community action agencies across Ohio to analyze over one million residential households and identify optimal candidates for energy assistance programs. We developed custom dashboards that display demographic information, household energy consumption metrics, and comparative analysis against similar households to support targeted outreach and program eligibility decisions.
                             </p>
 
                             <div class="tech-stack">
                                 <span class="tech-badge">Python</span>
-                                <span class="tech-badge">TensorFlow</span>
-                                <span class="tech-badge">AWS Lambda</span>
-                                <span class="tech-badge">PostgreSQL</span>
+                                <span class="tech-badge">Ruby</span>
+                                <span class="tech-badge">AWS</span>
+                                <span class="tech-badge">MongoDB</span>
+                                <span class="tech-badge">Bayesian Modeling</span>
                             </div>
 
                             <button class="learn-more-btn" onclick="toggleMethodology(this)">
@@ -138,7 +171,7 @@
 
                             <div class="methodology-content" hidden>
                                 <h4>Methodology</h4>
-                                <p>Our approach included comprehensive data analysis and feature engineering, utilizing historical consumption data, weather patterns, and temporal features. We implemented LSTM neural networks for sequential pattern recognition, validated multiple model architectures, and deployed the solution using serverless infrastructure for scalability. Continuous monitoring ensures model performance remains optimal.</p>
+                                <p>We established a comprehensive data pipeline and database infrastructure to process electrical consumption data from over one million households. Using household size, age, and consumption patterns, we developed algorithms to identify the most applicable candidates for assistance. From these candidates, we selected those with the highest energy burdens who also met Justice40 program eligibility criteria. For each county, we created custom dashboards and filterable lists for community action agencies. These tools display each household's energy consumption patterns, comparable household benchmarks, street view imagery, and demographic information to inform outreach and assistance decisions.</p>
                             </div>
                         </div>
 
@@ -186,7 +219,7 @@
                         <!-- Project Card 1 -->
                         <div class="project-card">
                             <div class="project-header">
-                                <h3>Trading Algorithm Optimization</h3>
+                                <h3>Genetic Algorithm Trading Platform</h3>
                                 <span class="industry-badge">FinTech</span>
                             </div>
 
@@ -197,14 +230,15 @@
                             </div>
 
                             <p class="project-description">
-                                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum. Developed reinforcement learning algorithms for optimizing trading strategies. Dolore eu fugiat nulla pariatur with multi-objective optimization framework.
+                                Developed a comprehensive backtesting framework and real-time trading dashboard for day traders. The platform leverages genetic algorithms and technical indicators to identify optimal trading opportunities and help traders make data-driven decisions while reducing emotional bias.
                             </p>
 
                             <div class="tech-stack">
                                 <span class="tech-badge">Python</span>
-                                <span class="tech-badge">PyTorch</span>
-                                <span class="tech-badge">Redis</span>
-                                <span class="tech-badge">Docker</span>
+                                <span class="tech-badge">Flask</span>
+                                <span class="tech-badge">MongoDB</span>
+                                <span class="tech-badge">Polygon-API</span>
+                                <span class="tech-badge">TA-Lib</span>
                             </div>
 
                             <button class="learn-more-btn" onclick="toggleMethodology(this)">
@@ -213,7 +247,7 @@
 
                             <div class="methodology-content" hidden>
                                 <h4>Methodology</h4>
-                                <p>Implemented deep Q-learning networks with experience replay for strategy optimization. Backtesting framework validated performance across multiple market conditions. Risk management constraints were integrated into the reward function to balance returns with volatility control.</p>
+                                <p>We implemented genetic algorithms to optimize trading signals across different stocks and market conditions, enabling traders to identify high-confidence entry and exit points. The system incorporates fundamental and technical indicators to reduce risk and minimize emotional decision-making. We built a real-time dashboard powered by live market data that allows traders to monitor dozens of securities simultaneously and execute trades based on algorithmic recommendations. The backtesting framework validates strategy performance across historical data before live deployment.</p>
                             </div>
                         </div>
 
@@ -486,6 +520,9 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
+            <div class="footer-logo">
+                <img src="images/logo_no_bg.png" alt="Whitehorse Analytics Logo" class="footer-logo-img">
+            </div>
             <div class="footer-links">
                 <a href="index.html">Home</a>
                 <a href="about.html">About</a>

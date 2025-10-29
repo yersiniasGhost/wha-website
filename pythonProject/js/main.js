@@ -2,6 +2,7 @@
 const terminalLines = [
     '> whitehorse-analytics --init',
     '> Loading AI solutions...',
+    '> Data Science That Delivers Results',
     '> --expertise: [data-science, machine-learning, analytics]',
     '> --industries: [energy, fintech, solar]',
     '> Ready to solve real problems.'
@@ -197,5 +198,161 @@ document.addEventListener('DOMContentLoaded', function() {
                 bsCollapse.hide();
             }
         });
+    });
+});
+
+// Testimonials Carousel
+let currentTestimonialIndex = 0;
+const testimonialCards = document.querySelectorAll('.testimonial-card');
+const totalTestimonials = testimonialCards.length;
+let testimonialInterval;
+
+function showTestimonial(index) {
+    // Remove active class from all cards and dots
+    testimonialCards.forEach(card => card.classList.remove('active'));
+    document.querySelectorAll('.testimonial-dots .dot').forEach(dot => dot.classList.remove('active'));
+
+    // Add active class to current card and dot
+    if (testimonialCards[index]) {
+        testimonialCards[index].classList.add('active');
+
+        // Adjust container height to match active card
+        const container = document.querySelector('.testimonials-container');
+        if (container) {
+            setTimeout(() => {
+                const height = testimonialCards[index].offsetHeight;
+                container.style.minHeight = height + 'px';
+            }, 0);
+        }
+    }
+    if (document.querySelectorAll('.testimonial-dots .dot')[index]) {
+        document.querySelectorAll('.testimonial-dots .dot')[index].classList.add('active');
+    }
+
+    currentTestimonialIndex = index;
+}
+
+function goToTestimonial(index) {
+    showTestimonial(index);
+    // Reset auto-rotate timer
+    clearInterval(testimonialInterval);
+    startTestimonialAutoRotate();
+}
+
+function nextTestimonial() {
+    const nextIndex = (currentTestimonialIndex + 1) % totalTestimonials;
+    showTestimonial(nextIndex);
+}
+
+function startTestimonialAutoRotate() {
+    // Auto-rotate testimonials every 6 seconds
+    testimonialInterval = setInterval(nextTestimonial, 6000);
+}
+
+// Initialize testimonials carousel if it exists
+document.addEventListener('DOMContentLoaded', function() {
+    if (testimonialCards.length > 0) {
+        // Set initial height based on active card
+        const activeCard = document.querySelector('.testimonial-card.active');
+        const container = document.querySelector('.testimonials-container');
+        if (activeCard && container) {
+            setTimeout(() => {
+                container.style.minHeight = activeCard.offsetHeight + 'px';
+            }, 100);
+        }
+        startTestimonialAutoRotate();
+    }
+});
+
+// Animated Metric Counter
+function animateValue(element, start, end, duration = 2000) {
+    let startTimestamp = null;
+
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+
+        // Extract the numeric and non-numeric parts
+        const text = element.textContent;
+        const match = text.match(/(\D*)(\d+\.?\d*)(.*)$/);
+
+        if (match) {
+            const prefix = match[1];
+            const suffix = match[3];
+            const currentValue = Math.floor(progress * (end - start) + start);
+            element.textContent = prefix + currentValue + suffix;
+        }
+
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        }
+    };
+
+    window.requestAnimationFrame(step);
+}
+
+// Observe metrics for animation on scroll
+function observeMetrics() {
+    const metricsElements = document.querySelectorAll('.project-metrics strong');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const text = entry.target.textContent;
+                const match = text.match(/(\D*)(\d+)(.*)$/);
+
+                if (match) {
+                    const endValue = parseInt(match[2]);
+                    animateValue(entry.target, 0, endValue);
+                }
+
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.5,
+        rootMargin: '0px 0px -50px 0px'
+    });
+
+    metricsElements.forEach(el => observer.observe(el));
+}
+
+// Initialize metrics animation after page load
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(observeMetrics, 1500);
+});
+
+// Fix Bootstrap tab display on first interaction
+document.addEventListener('DOMContentLoaded', function() {
+    const tabButtons = document.querySelectorAll('[data-bs-toggle="tab"]');
+
+    tabButtons.forEach(button => {
+        button.addEventListener('shown.bs.tab', function(e) {
+            // Get the target tab pane
+            const targetPane = document.querySelector(this.getAttribute('data-bs-target'));
+
+            // Hide all other tab panes
+            const allPanes = document.querySelectorAll('.tab-pane');
+            allPanes.forEach(pane => {
+                if (pane !== targetPane) {
+                    pane.classList.remove('show', 'active');
+                    pane.style.display = 'none';
+                }
+            });
+
+            // Ensure target pane is visible
+            if (targetPane) {
+                targetPane.classList.add('show', 'active');
+                targetPane.style.display = 'block';
+            }
+        });
+    });
+
+    // Ensure proper initial state - hide all non-active tabs
+    const allPanes = document.querySelectorAll('.tab-pane');
+    allPanes.forEach(pane => {
+        if (!pane.classList.contains('active')) {
+            pane.style.display = 'none';
+        }
     });
 });
